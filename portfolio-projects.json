@@ -1,0 +1,33 @@
+[
+  {
+    "slug": "ielts-complete-platform",
+    "title": "IELTS Complete Platform",
+    "tagline": "A free IELTS Academic practice system that finds your weak question types and plans your study around them.",
+    "description": "Reading, Listening, Writing and Speaking practice with instant marking, clear explanations, mistake analytics, an adaptive study plan and Bangla vocabulary support. It runs fully in the browser, with original content and no backend.",
+    "category": "Web app",
+    "year": 2026,
+    "status": "complete",
+    "repoUrl": "https://github.com/BiswasApurbo/ielts-complete-platform",
+    "liveUrl": null,
+    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Web Speech API", "MediaRecorder", "Vitest", "Playwright"],
+    "highlights": [
+      "44 Reading and Listening drills with instant marking and an explanation for every question",
+      "Task 1 charts drawn as SVG from the question's own data",
+      "Speaking practice with exam timers, recording and playback",
+      "Study plan that moves missed work forward and follows weak areas",
+      "273 unit tests and 221 passing browser tests, with accessibility checks"
+    ],
+    "stats": {
+      "readingPassages": 5,
+      "readingDrills": 25,
+      "listeningScripts": 8,
+      "listeningDrills": 19,
+      "writingTasks": 17,
+      "speakingSampleAnswers": 74,
+      "vocabularyWords": 192,
+      "unitTests": 273,
+      "browserTestsPassing": 221
+    },
+    "disclaimer": "Independent project with original content. Not connected to IELTS. Estimates are not official band scores."
+  }
+]

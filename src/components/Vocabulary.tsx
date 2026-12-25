@@ -15,13 +15,15 @@ function useSpeak() {
   const settings = useApp((s) => s.settings);
   const playback = useRef<Playback | null>(null);
   useEffect(() => () => playback.current?.stop(), []);
+  const [error, setError] = useState<{ text: string; message: string } | null>(null);
   const can = speechSupported() && englishVoices(voices).length > 0;
   const speak = (text: string) => {
     playback.current?.stop();
+    setError(null);
     const pick = castVoices([{ id: "x", name: "", voice: "female" }], voices, settings.voiceURI).x;
-    playback.current = speakLines([{ text, pick }], { rate: settings.rate, onLine: () => {}, onDone: () => {}, onError: () => {} });
+    playback.current = speakLines([{ text, pick }], { rate: settings.rate, onLine: () => {}, onDone: () => {}, onError: (message) => setError({ text, message }) });
   };
-  return { can, speak };
+  return { can, speak, error };
 }
 
 export function VocabHome({ topics }: { topics: { id: string; title: string; ids: string[] }[] }) {
@@ -56,7 +58,7 @@ export function VocabHome({ topics }: { topics: { id: string; title: string; ids
 }
 
 export function WordList({ words }: { words: VocabWord[] }) {
-  const { can, speak } = useSpeak();
+  const { can, speak, error } = useSpeak();
   const [hide, setHide] = useState(false);
   return (
     <>
@@ -70,6 +72,7 @@ export function WordList({ words }: { words: VocabWord[] }) {
             <dt>
               <strong className="text-lg">{w.term}</strong> <span className="text-sm text-dust">{w.pos}</span>
               {can && <button type="button" className="link block min-h-9 text-sm" onClick={() => speak(w.term)} aria-label={`Hear ${w.term}`}>Hear it</button>}
+              {error?.text === w.term && <p role="alert" className="text-sm text-bad">{error.message}</p>}
             </dt>
             <dd>
               {hide ? (
@@ -114,7 +117,7 @@ function Session({ words, title, today, onAgain }: { words: VocabWord[]; title: 
   const [shown, setShown] = useState(false);
   const [fromBangla, setFromBangla] = useState(false);
   const [knewCount, setKnew] = useState(0);
-  const { can, speak } = useSpeak();
+  const { can, speak, error } = useSpeak();
   const word = queue[0];
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -177,6 +180,7 @@ function Session({ words, title, today, onAgain }: { words: VocabWord[]; title: 
           )}
         </div>
         {can && (shown || !fromBangla) && <button type="button" className="link mt-3 min-h-9 text-sm" onClick={() => speak(word.term)}>Hear it</button>}
+        {error?.text === word.term && <p role="alert" className="text-sm text-bad">{error.message}</p>}
       </div>
       <div className="mt-4 flex flex-wrap gap-3">
         {shown ? (

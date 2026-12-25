@@ -50,6 +50,18 @@ test("without a voice, the transcript can be read and is not counted as listenin
   expect((await readState(page)).attempts[0].withoutAudio).toBe(true);
 });
 
+test("a voice that ends at once without a sound is reported, not counted as played", async ({ page }) => {
+  await fakeSpeech(page, { silent: true });
+  await page.goto("/listening/script/l1");
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(page.getByText("The browser voice did not start.")).toBeVisible();
+  await expect(page.getByText("Part 1 is finished")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Read the transcript instead" })).toBeVisible();
+  await page.goto("/vocabulary/education");
+  await page.getByRole("button", { name: "Hear curriculum" }).click();
+  await expect(page.getByText("The browser voice did not start.")).toBeVisible();
+});
+
 test("spelling practice marks, corrects and keeps missed words", async ({ page }) => {
   await fakeSpeech(page);
   await page.goto("/listening/spelling");

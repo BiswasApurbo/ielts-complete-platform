@@ -83,6 +83,8 @@ export function castVoices(speakers: Speaker[], all: SpeechSynthesisVoice[], cho
   return cast;
 }
 
+const NO_START = "The browser voice did not start. Check that your sound is on, or choose another voice in Settings.";
+
 export interface SpokenLine {
   text: string;
   pick: VoicePick;
@@ -129,6 +131,8 @@ export function speakLines(
     u.rate = opts.rate;
     u.pitch = pick.pitch;
     let moved = false;
+    let begun = false;
+    const asked = Date.now();
     const next = () => {
       if (moved || !live) return;
       moved = true;
@@ -136,6 +140,7 @@ export function speakLines(
       timer = window.setTimeout(() => say(i + 1), 250);
     };
     u.onstart = () => {
+      begun = true;
       window.clearTimeout(timer);
       // Longest believable time for this line; after that, move on instead of hanging.
       timer = window.setTimeout(() => {
@@ -145,13 +150,17 @@ export function speakLines(
         }
       }, 8000 + (text.split(/\s+/).length / (1.6 * opts.rate)) * 1000);
     };
-    u.onend = next;
+    u.onend = () => {
+      // Some browsers "finish" a line at once without a sound. That is a failure, not a played recording.
+      if (!begun && Date.now() - asked < 200) fail(NO_START);
+      else next();
+    };
     u.onerror = (e) => {
       if (e.error === "canceled" || e.error === "interrupted") return;
       fail(e.error === "not-allowed" ? "The browser blocked the sound. Press play again." : "The browser voice stopped working. Press play to try again, or choose another voice in Settings.");
     };
     opts.onLine(i);
-    timer = window.setTimeout(() => fail("The browser voice did not start. Check that your sound is on, or choose another voice in Settings."), 7000);
+    timer = window.setTimeout(() => fail(NO_START), 7000);
     synth.speak(u);
   };
   // A short wait after cancel() stops Safari and Chrome from swallowing the first line.

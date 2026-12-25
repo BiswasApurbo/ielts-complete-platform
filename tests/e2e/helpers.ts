@@ -19,8 +19,8 @@ export const test = base.extend<{ watch: void }>({
 export { expect };
 
 /** Test browsers have no voices. This stand-in "speaks" each line quickly and records it. */
-export async function fakeSpeech(page: Page, opts: { voices?: boolean; msPerLine?: number } = {}) {
-  await page.addInitScript(({ voices, ms }) => {
+export async function fakeSpeech(page: Page, opts: { voices?: boolean; msPerLine?: number; silent?: boolean } = {}) {
+  await page.addInitScript(({ voices, ms, silent }) => {
     const w = window as unknown as { spoken: { text: string; voice: string | null; pitch: number }[] };
     w.spoken = [];
     let timer = 0;
@@ -34,6 +34,7 @@ export async function fakeSpeech(page: Page, opts: { voices?: boolean; msPerLine
       getVoices: () => list,
       speak: (u: U) => {
         w.spoken.push({ text: u.text, voice: u.voice?.name ?? null, pitch: u.pitch });
+        if (silent) { timer = window.setTimeout(() => u.onend?.(), 1); return; }
         timer = window.setTimeout(() => { u.onstart?.(); timer = window.setTimeout(() => u.onend?.(), ms); }, 1);
       },
       cancel: () => window.clearTimeout(timer),
@@ -41,7 +42,7 @@ export async function fakeSpeech(page: Page, opts: { voices?: boolean; msPerLine
     };
     Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
     Object.defineProperty(window, "SpeechSynthesisUtterance", { value: U, configurable: true });
-  }, { voices: opts.voices ?? true, ms: opts.msPerLine ?? 5 });
+  }, { voices: opts.voices ?? true, ms: opts.msPerLine ?? 5, silent: opts.silent ?? false });
 }
 
 export async function showQuestions(page: Page) {
