@@ -1,0 +1,58 @@
+import { topic } from "./helpers";
+
+export const ENVIRONMENT = topic("environment", "Environment", "env", [
+  ["climate-change", "climate change", "phrase", "long-term change in the world's weather", "জলবায়ু পরিবর্তন", "Farmers near the coast already feel the effects of climate change."],
+  ["emission", "emission", "noun", "gas or heat that is sent out into the air", "নির্গমন", "Electric buses would cut carbon emissions in the city."],
+  ["renewable", "renewable", "adjective", "from a source that does not run out, like wind", "নবায়নযোগ্য", "The island gets half of its power from renewable sources."],
+  ["fossil-fuel", "fossil fuel", "phrase", "coal, oil or gas from under the ground", "জীবাশ্ম জ্বালানি", "Burning fossil fuels makes the air dirty."],
+  ["deforestation", "deforestation", "noun", "cutting down large areas of forest", "বন উজাড়", "Deforestation leaves many animals without a home."],
+  ["biodiversity", "biodiversity", "noun", "the many kinds of plants and animals in a place", "জীববৈচিত্র্য", "Wetlands are rich in biodiversity."],
+  ["endangered", "endangered", "adjective", "at risk of dying out completely", "বিপন্ন", "The tiger is an endangered animal in this region."],
+  ["conservation", "conservation", "noun", "protecting nature so that it is not lost", "সংরক্ষণ", "Local people play a big part in forest conservation."],
+  ["sustainable", "sustainable", "adjective", "able to continue without harming nature", "টেকসই", "Sustainable fishing leaves enough fish for the future."],
+  ["contaminate", "contaminate", "verb", "to make something dirty or poisonous", "দূষিত করা", "Factory waste can contaminate rivers and wells."],
+  ["drought", "drought", "noun", "a long time with little or no rain", "খরা", "The drought killed most of the rice crop."],
+  ["carbon-footprint", "carbon footprint", "phrase", "the total carbon gas that a person or activity causes", "কার্বন নিঃসরণের পরিমাণ", "Flying less is one way to reduce your carbon footprint."],
+  ["disposable", "disposable", "adjective", "made to be used once and thrown away", "একবার ব্যবহারযোগ্য", "The cafe has stopped using disposable cups."],
+  ["habitat", "habitat", "noun", "the natural home of a plant or animal", "প্রাকৃতিক আবাসস্থল", "New roads often destroy the habitat of wild birds."],
+  ["landfill", "landfill", "noun", "a place where rubbish is buried in the ground", "ময়লার ভাগাড়", "Most of the city's plastic ends up in landfill."],
+  ["natural-resources", "natural resources", "phrase", "useful things from nature, like water, wood and oil", "প্রাকৃতিক সম্পদ", "Rich countries use far more natural resources than poor ones."],
+]);
+
+export const FOOD = topic("food", "Food and farming", "food", [
+  ["agriculture", "agriculture", "noun", "the work of farming", "কৃষি", "Agriculture gives work to millions of families in the country."],
+  ["crop", "crop", "noun", "a plant that farmers grow in large amounts", "ফসল", "Rice is the main crop in this area."],
+  ["harvest", "harvest", "noun", "the time or act of collecting crops from the fields", "ফসল কাটা", "Everyone in the village helps with the harvest."],
+  ["fertiliser", "fertiliser", "noun", "something added to soil to help plants grow", "সার", "Too much fertiliser can damage nearby rivers."],
+  ["pesticide", "pesticide", "noun", "a chemical that kills insects that eat crops", "কীটনাশক", "Farmers should wear gloves when they use a pesticide."],
+  ["irrigation", "irrigation", "noun", "bringing water to dry land so that crops grow", "সেচ", "With better irrigation, farmers can grow vegetables all year."],
+  ["livestock", "livestock", "noun", "animals kept on a farm, such as cows and goats", "গবাদি পশু", "The flood killed livestock and destroyed homes."],
+  ["organic", "organic", "adjective", "grown without artificial chemicals", "জৈব", "Organic vegetables usually cost more in the shops."],
+  ["processed-food", "processed food", "phrase", "food changed in a factory, often with added salt or sugar", "প্রক্রিয়াজাত খাবার", "Doctors tell us to eat less processed food."],
+  ["food-security", "food security", "phrase", "having enough safe food for everyone, all the time", "খাদ্য নিরাপত্তা", "Climate problems are a threat to food security."],
+  ["famine", "famine", "noun", "a time when many people have no food and die", "দুর্ভিক্ষ", "The famine lasted for two years and changed the country."],
+  ["shortage", "shortage", "noun", "a situation where there is not enough of something", "ঘাটতি", "A shortage of onions pushed the price up."],
+  ["ingredient", "ingredient", "noun", "one of the foods you use to make a dish", "উপকরণ", "Fresh ginger is the most important ingredient in this soup."],
+  ["nutritious", "nutritious", "adjective", "full of things that your body needs", "পুষ্টিকর", "Lentils are cheap, tasty and nutritious."],
+  ["fertile", "fertile", "adjective", "good for growing plants", "উর্বর", "The land beside the river is very fertile."],
+  ["consume", "consume", "verb", "to eat, drink or use something", "ভোগ করা", "People consume more sugar than they realise."],
+]);
+
+export const CULTURE = topic("culture", "Culture and travel", "cul", [
+  ["heritage", "heritage", "noun", "old buildings, customs and art passed down to us", "ঐতিহ্য", "Old songs are an important part of our heritage."],
+  ["custom", "custom", "noun", "something people in a group have done for a long time", "রীতি", "It is a custom to take off your shoes at the door."],
+  ["diversity", "diversity", "noun", "having many different kinds of people or things", "বৈচিত্র্য", "Visitors love the diversity of food in the city."],
+  ["tourist-attraction", "tourist attraction", "phrase", "a place that many visitors want to see", "পর্যটন আকর্ষণ", "The old fort is the most popular tourist attraction in the town."],
+  ["globalisation", "globalisation", "noun", "the way countries become more connected through trade and culture", "বিশ্বায়ন", "Because of globalisation, the same shops appear in every city."],
+  ["preserve", "preserve", "verb", "to keep something safe from change or damage", "সংরক্ষণ করা", "The museum works to preserve old photographs."],
+  ["indigenous", "indigenous", "adjective", "being the first people to live in a place", "আদিবাসী", "Indigenous people know a great deal about the forest."],
+  ["ancestor", "ancestor", "noun", "a family member who lived a long time ago", "পূর্বপুরুষ", "My ancestors came here by boat two hundred years ago."],
+  ["craft", "craft", "noun", "making things by hand with skill", "হস্তশিল্প", "Weaving is a craft that takes years to learn."],
+  ["identity", "identity", "noun", "who you are and what makes you different", "পরিচয়", "Language is a strong part of a person's identity."],
+  ["hospitality", "hospitality", "noun", "being friendly and generous to guests", "আতিথেয়তা", "Travellers often remember the hospitality of village people."],
+  ["landmark", "landmark", "noun", "a building or place that is easy to recognise", "সুপরিচিত স্থাপনা", "The clock tower is the best-known landmark in the city."],
+  ["culture-shock", "culture shock", "phrase", "feeling confused when you live in a very different country", "ভিন্ন সংস্কৃতিতে গিয়ে বিভ্রান্ত বোধ করা", "He suffered from culture shock in his first month abroad."],
+  ["remote", "remote", "adjective", "far away from towns and other people", "প্রত্যন্ত", "The doctor visits remote villages by boat."],
+  ["breathtaking", "breathtaking", "adjective", "extremely beautiful or exciting", "শ্বাসরুদ্ধকর", "The view from the hill was breathtaking."],
+  ["immigrant", "immigrant", "noun", "a person who comes to live in another country", "অভিবাসী", "Many immigrants open small family restaurants."],
+]);
