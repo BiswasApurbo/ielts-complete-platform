@@ -43,7 +43,7 @@ It runs fully in the browser. There is no account, no backend and no API key. Yo
 ### Extra ideas that were added
 
 1. Full set mode: all questions for one passage together.
-2. Near-miss messages: "one letter wrong", "singular or plural", "too many words".
+2. Near-miss messages: "Very close: check the spelling", "Very close: singular or plural" and "Too many words".
 3. "By sentence" marking, so highlighting works with a keyboard or a finger.
 4. A mistake notebook across all drills.
 5. Plan tasks that tick themselves when you finish the drill.
