@@ -52,7 +52,7 @@ function Pie({ pie, names, unit }: { pie: PieFigure["pies"][number]; names: stri
   }
   return (
     <div>
-      <h3 className="text-center font-bold">{pie.title}</h3>
+      <p className="text-center font-bold">{pie.title}</p>
       <svg viewBox="0 0 420 280" role="img" aria-label={`${pie.title}: ${pie.slices.map((s) => `${s.name} ${s.value}${unit}`).join(", ")}`} className="mx-auto block w-full max-w-md">
         {slices.map((s) => {
           const a = polar(cx, cy, r, s.start);
@@ -113,7 +113,7 @@ function Maps({ figure }: { figure: MapFigure }) {
     <div className="grid gap-6 xl:grid-cols-2">
       {figure.maps.map((m) => (
         <div key={m.title}>
-          <h3 className="mb-2 text-center font-bold">{m.title}</h3>
+          <p className="mb-2 text-center font-bold">{m.title}</p>
           <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Map, ${m.title}: ${m.features.map((x) => `${x.label} (${place(x)})`).join(", ")}`} className="mx-auto block w-full max-w-xl rounded-md border border-edge">
             <rect width={W} height={H} fill="#27352b" />
             {m.features.map((x) => {
@@ -163,7 +163,7 @@ function Process({ figure }: { figure: ProcessFigure }) {
             </div>
             <p className="text-dust">{s.detail}</p>
             {i < n - 1 && (
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="absolute top-full left-1/2 mt-1.5 size-6 -translate-x-1/2 text-yellow sm:top-1/2 sm:left-full sm:mt-0 sm:ml-1.5 sm:translate-x-0 sm:-translate-y-1/2 sm:-rotate-90" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className={`absolute top-full left-1/2 mt-1.5 size-6 -translate-x-1/2 text-yellow sm:top-1/2 sm:left-full sm:mt-0 sm:ml-1.5 sm:translate-x-0 sm:-translate-y-1/2 sm:-rotate-90 ${(i + 1) % 2 === 0 ? "sm:max-xl:hidden" : ""} ${(i + 1) % 4 === 0 ? "xl:hidden" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3v17M5 13l7 7 7-7" />
               </svg>
             )}

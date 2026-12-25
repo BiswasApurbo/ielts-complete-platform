@@ -45,7 +45,7 @@ export function Questions(props: Props) {
       )}
 
       {drill.body && (
-        <div className="mb-5 rounded-md border border-line bg-board p-4 leading-[2.6]">
+        <div className="mb-5 rounded-md border border-line bg-board p-4 leading-[3]">
           {drill.body.split("\n").map((line, i) => (
             <p key={i} className="min-h-2">
               <Gapped text={line} {...props} />
@@ -65,7 +65,7 @@ export function Questions(props: Props) {
                     <path d="M6 0v17M1 12l5 6 5-6" />
                   </svg>
                 )}
-                <div className={`bg-board p-4 leading-[2.4] ${drill.diagram!.layout === "flow" ? "rounded-md border border-edge" : ""}`}>
+                <div className={`bg-board p-4 leading-[2.9] ${drill.diagram!.layout === "flow" ? "rounded-md border border-edge" : ""}`}>
                   <strong className="mr-2">{p.label}</strong>
                   <Gapped text={p.text} {...props} />
                 </div>
@@ -89,7 +89,7 @@ export function Questions(props: Props) {
                   <Field {...props} q={q} n={first + i} labelled />
                 </div>
               ) : q.prompt.includes("____") ? (
-                <p className="leading-[2.6]">
+                <p className="leading-[3]">
                   <Num n={first + i} />{" "}
                   {q.prompt.split("____").map((part, k) => (
                     <Fragment key={k}>
@@ -146,7 +146,7 @@ function Field({ drill, answers, onAnswer, results, q, n, labelled }: Props & { 
   const label = labelled ? undefined : `Answer ${n}`;
   if (inputKind(drill) === "list") {
     return (
-      <select id={fieldId(q.id)} aria-label={label} disabled={!!results} value={value} onChange={(e) => onAnswer(q.id, e.target.value ? [e.target.value] : [])} className={`field mx-1 min-w-24 ${tone}`}>
+      <select id={fieldId(q.id)} aria-label={label} disabled={!!results} value={value} onChange={(e) => onAnswer(q.id, e.target.value ? [e.target.value] : [])} className={`field mx-1 min-w-24 py-1 ${tone}`}>
         <option value="">Choose</option>
         {drill.options!.map((o) => <option key={o.key} value={o.key}>{o.key}</option>)}
       </select>
@@ -164,7 +164,7 @@ function Field({ drill, answers, onAnswer, results, q, n, labelled }: Props & { 
       readOnly={!!results}
       value={value}
       onChange={(e) => onAnswer(q.id, e.target.value ? [e.target.value] : [])}
-      className={`field mx-1 w-44 max-w-full leading-normal ${tone}`}
+      className={`field mx-1 w-44 max-w-full py-1 leading-normal ${tone}`}
     />
   );
 }

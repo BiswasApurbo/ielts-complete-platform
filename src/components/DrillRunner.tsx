@@ -164,7 +164,7 @@ function Attempted({ drills, blocks, sourceTitle, sourceSubtitle, draftKey, minu
       {audio?.({ submitted, readTranscript: () => { setWithoutAudio(true); setPane("text"); } })}
 
       {showText && (
-        <div role="group" aria-label="Choose what to show" className="sticky top-[4rem] z-20 -mx-4 mb-4 grid grid-cols-2 gap-2 border-b border-line bg-board px-4 py-2 lg:hidden">
+        <div role="group" aria-label="Choose what to show" className="sticky top-0 z-20 -mx-4 mb-4 grid grid-cols-2 gap-2 border-b border-line bg-board px-4 py-2 lg:hidden">
           <button type="button" className="btn" aria-pressed={pane === "text"} onClick={() => setPane("text")}>{textName}</button>
           <button type="button" className="btn" aria-pressed={pane === "questions"} onClick={() => setPane("questions")}>Questions</button>
         </div>

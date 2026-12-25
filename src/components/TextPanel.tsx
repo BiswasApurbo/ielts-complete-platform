@@ -124,13 +124,13 @@ export function TextPanel({
   return (
     <div>
       {onMarks && (
-        <div className="sticky top-0 z-10 border-b border-line bg-panel px-4 py-2.5">
-          <div role="group" aria-label="Marking tools" className="flex flex-wrap items-center gap-2">
+        <div className="sticky top-[3.8rem] z-10 border-b border-line bg-panel px-4 py-2.5 lg:top-0">
+          <div role="group" aria-label="Marking tools" className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {TOOLS.map((t) => (
               <button
                 key={t.id}
                 type="button"
-                className="btn btn-small"
+                className="btn btn-small px-2.5 sm:px-3"
                 aria-pressed={bySentence ? tool === t.id : undefined}
                 aria-keyshortcuts={t.key}
                 onMouseDown={(e) => e.preventDefault()}
@@ -139,8 +139,8 @@ export function TextPanel({
                 {t.label}
               </button>
             ))}
-            <button type="button" className="btn btn-small" aria-pressed={bySentence} onClick={() => { saved.current = []; setBySentence(!bySentence); }}>
-              Mark by sentence
+            <button type="button" className="btn btn-small px-2.5 sm:px-3" aria-pressed={bySentence} onClick={() => { saved.current = []; setBySentence(!bySentence); }}>
+              By sentence
             </button>
           </div>
           <p className="mt-1.5 text-sm text-dust">

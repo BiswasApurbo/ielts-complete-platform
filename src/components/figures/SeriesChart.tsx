@@ -62,7 +62,7 @@ export function SeriesChart({ figure, yMax, height = 340 }: { figure: SeriesFigu
   const ax = seriesAxis(figure, yMax);
   const sideways = kind === "bar" && width < 520;
   const n = categories.length;
-  const f: Frame = { left: 52, top: 14, width: width - 52 - 18, height: height - 14 - 58 };
+  const f: Frame = { left: 52, top: 14, width: width - 52 - 26, height: height - 14 - 58 };
   const show = (i: number | null) => setAt(i === null ? null : Math.max(0, Math.min(n - 1, i)));
 
   const step = f.width / (kind === "line" ? Math.max(1, n - 1) : n);

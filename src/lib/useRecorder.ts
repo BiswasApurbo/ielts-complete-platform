@@ -27,10 +27,12 @@ export function useRecorder(fileBase: string) {
   const urls = useRef<string[]>([]);
   const alive = useRef(true);
   const request = useRef(0);
+  const giveUp = useRef<(() => void) | null>(null);
 
   const stop = useCallback(() => {
     // Also cancels a permission request that has not been answered yet.
     request.current++;
+    giveUp.current?.();
     const r = rec.current;
     if (r && r.recorder.state !== "inactive") r.recorder.stop();
     else setStatus("idle");
@@ -66,8 +68,18 @@ export function useRecorder(fileBase: string) {
     const mine = ++request.current;
     setStatus("asking");
     let stream: MediaStream;
+    // The browser may leave its question open for ever, so stop() must be able to end the wait.
+    const cancelled = new Promise<null>((resolve) => {
+      giveUp.current = () => resolve(null);
+    });
+    const asked = navigator.mediaDevices.getUserMedia({ audio: true });
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const got = await Promise.race([asked, cancelled]);
+      if (!got) {
+        asked.then((s) => s.getTracks().forEach((t) => t.stop())).catch(() => {});
+        return false;
+      }
+      stream = got;
     } catch (e) {
       if (alive.current && mine === request.current) {
         setError(explain(e));

@@ -38,7 +38,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="btn btn-primary absolute top-2 left-2 z-50 -translate-y-20 focus:translate-y-0">
         Skip to main content
       </a>
-      <header className="sticky top-0 z-30 border-b border-line bg-board lg:h-dvh lg:overflow-y-auto lg:border-r lg:border-b-0">
+      <header className="relative z-30 border-b border-line bg-board lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-r lg:border-b-0">
         <div className="flex items-center justify-between gap-3 px-4 py-2.5 lg:px-5 lg:py-6">
           <Link href="/" className="text-lg leading-tight font-bold">
             IELTS <span className="text-yellow">Complete</span> Platform
@@ -102,7 +102,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             ["H", "Highlight the selected passage text"],
             ["U", "Underline the selected passage text"],
             ["E", "Erase marks from the selected passage text"],
-            ["Tab, Enter", "In \u201cMark by sentence\u201d mode: move to a sentence and mark it"],
+            ["Tab, Enter", "In \u201cBy sentence\u201d mode: move to a sentence and mark it"],
             ["Space", "Vocabulary review: show the answer"],
             ["1 / 2", "Vocabulary review: not yet / I knew it"],
           ].map(([k, v]) => (

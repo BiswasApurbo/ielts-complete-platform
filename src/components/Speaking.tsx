@@ -147,9 +147,9 @@ export function CueCardPractice({ card }: { card: CueCard }) {
         <section aria-label="Practice" className="panel p-5 sm:p-7">
           <div ref={box} tabIndex={-1} className="outline-none">
             <p role="status" className="text-lg font-bold">
-              {phase === "ready" ? "Ready when you are" : phase === "prep" ? "Prepare: make short notes" : phase === "talk" ? (status === "recording" ? "Speak now: recording" : "Speak now") : "Finished"}
+              {phase === "ready" ? "Ready when you are" : phase === "prep" ? (status === "asking" ? "Allow the microphone to begin" : "Prepare: make short notes") : phase === "talk" ? (status === "recording" ? "Speak now: recording" : "Speak now") : "Finished"}
             </p>
-            {timersOn && (phase === "prep" || phase === "talk") && (
+            {timersOn && ((phase === "prep" && status !== "asking") || phase === "talk") && (
               <p role="timer" aria-label={phase === "prep" ? "Preparation time left" : "Talking time left"} className="my-2 text-6xl font-bold tabular-nums">{formatSeconds(left)}</p>
             )}
             {phase === "talk" && timersOn && <p className="text-dust">{left > 60 ? "Keep going for at least one minute." : "One minute done. Finish your last point, or carry on to two minutes."}</p>}
@@ -164,7 +164,9 @@ export function CueCardPractice({ card }: { card: CueCard }) {
               <button type="button" className="btn btn-primary mt-4" onClick={startPrep}>Start preparing</button>
             </div>
           )}
-          {phase === "prep" && <button type="button" className="btn btn-primary mt-2" disabled={status === "asking"} onClick={() => void startTalk()}>{timersOn ? "Skip to talking" : "Start talking"}</button>}
+          {phase === "prep" && (status === "asking"
+            ? <button type="button" className="btn mt-2" onClick={stop}>Talk without recording</button>
+            : <button type="button" className="btn btn-primary mt-2" onClick={() => void startTalk()}>{timersOn ? "Skip to talking" : "Start talking"}</button>)}
           {phase === "talk" && <button type="button" className="btn btn-primary mt-4" onClick={finish}>I have finished</button>}
           {phase === "done" && (
             <div className="mt-3">

@@ -164,7 +164,7 @@ function Estimate({ module, show }: { module: "reading" | "listening"; show: boo
       {e.ready ? (
         <><span className="text-2xl font-bold tabular-nums">{e.low} to {e.high}</span> <span className="text-dust">practice estimate, from {e.score} of {e.total} marks (about {e.outOf40} out of 40)</span></>
       ) : (
-        <span className="text-dust">answer {e.marksNeeded} more {e.marksNeeded === 1 ? "mark" : "marks"} to see an estimate.</span>
+        <span className="text-dust">{e.marksNeeded} more {e.marksNeeded === 1 ? "question" : "questions"} to go before an estimate makes sense.</span>
       )}
     </p>
   );

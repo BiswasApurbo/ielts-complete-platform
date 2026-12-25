@@ -73,7 +73,7 @@ export function AudioPlayer({ script, segments, submitted, onTranscript }: {
   const total = segments[active].lines.length + 1;
 
   return (
-    <section aria-label="Recording" className="panel sticky top-[4rem] z-20 mb-6 p-4 lg:top-4">
+    <section aria-label="Recording" className={`panel z-20 mb-6 p-4 lg:sticky lg:top-4 ${submitted ? "" : "sticky top-2"}`}>
       {!supported ? (
         <NoSound onTranscript={onTranscript} submitted={submitted} text="This browser cannot read text aloud." />
       ) : (
@@ -117,7 +117,7 @@ export function AudioPlayer({ script, segments, submitted, onTranscript }: {
                 ))}
               </div>
             )}
-            <progress className="h-2 min-w-24 flex-1 accent-yellow" max={total} value={status === "done" ? total : line} aria-label={`Part ${active + 1} progress`} />
+            <progress className="play-progress h-2 min-w-24 flex-1" max={total} value={status === "done" ? total : line} aria-label={`Part ${active + 1} progress`} />
           </div>
           <p role="status" className="mt-2 text-sm text-dust">
             {status === "playing"

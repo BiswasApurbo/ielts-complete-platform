@@ -37,8 +37,14 @@ export function typeNeed(type: SkillType, attempts: Attempt[], now: number): Typ
 }
 
 export function rankNeeds(types: SkillType[], attempts: Attempt[], now: number): TypeNeed[] {
+  // Equal needs take turns between modules, so a new student does not get four reading drills in a row.
+  const turn: Record<string, number> = {};
   return types
-    .map((t, i) => ({ n: typeNeed(t, attempts, now), i }))
+    .map((t, order) => {
+      const n = typeNeed(t, attempts, now);
+      turn[n.module] = (turn[n.module] ?? 0) + 1;
+      return { n, i: turn[n.module] * 1000 + order };
+    })
     .sort((a, b) => b.n.need - a.n.need || a.i - b.i)
     .map((x) => x.n);
 }
