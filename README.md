@@ -96,6 +96,8 @@ The browser tests use a stand-in voice and a tone as the microphone, so they giv
 
 ## Deploy to Vercel
 
+The live site deploys by itself on every push to `main`. To deploy your own copy:
+
 1. Open https://vercel.com/new and sign in with GitHub.
 2. Import `ielts-complete-platform`.
 3. Keep every setting as it is. Vercel finds Next.js by itself, and no environment variables are needed.
