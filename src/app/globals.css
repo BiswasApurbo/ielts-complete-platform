@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* Chalkboard: green-slate surfaces, chalk-white text, one chalk-yellow for actions.
+   Module hues are only ever used as small markers next to a text label. */
+@theme {
+  --color-board: #101816;
+  --color-panel: #17211e;
+  --color-raised: #1f2c28;
+  --color-line: #2f3f39;
+  --color-edge: #6f877d;
+  --color-chalk: #ebeee7;
+  --color-dust: #a9b8b0;
+  --color-yellow: #f2d571;
+  --color-yellow-deep: #2f2a14;
+  --color-good: #7fd6a4;
+  --color-bad: #ff9d8f;
+  --color-reading: #338ced;
+  --color-listening: #e76624;
+  --color-writing: #00a888;
+  --color-speaking: #d28e05;
+  --color-fifth: #e24d8b;
+  --font-sans: var(--font-ui), var(--font-bangla), system-ui, sans-serif;
+  --font-serif: var(--font-passage), Georgia, serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-board);
+    color: var(--color-chalk);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  p, li, dd {
+    overflow-wrap: break-word;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-yellow);
+    outline-offset: 2px;
+  }
+  input, select, textarea, button {
+    font: inherit;
+    color: inherit;
+  }
+  /* 16px or more stops iOS from zooming into fields. */
+  input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea {
+    font-size: max(1rem, 16px);
+  }
+  button:not(:disabled), summary, select, label:has(input) {
+    cursor: pointer;
+  }
+  input[type="checkbox"], input[type="radio"] {
+    accent-color: var(--color-yellow);
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+  }
+  ::selection {
+    background: #5b5122;
+    color: #fff;
+  }
+}
+
+@layer components {
+  .field {
+    @apply rounded-md border border-edge bg-board px-3 py-2 text-chalk placeholder:text-dust;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-edge px-4 py-2 font-semibold text-chalk no-underline hover:bg-raised disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply border-yellow bg-yellow text-board hover:bg-[#ffe794];
+  }
+  .btn-small {
+    @apply min-h-9 px-3 py-1 text-sm;
+  }
+  .btn[aria-pressed="true"] {
+    @apply border-yellow bg-yellow-deep text-yellow;
+  }
+  .link {
+    @apply font-semibold text-yellow underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .panel {
+    @apply rounded-lg border border-line bg-panel;
+  }
+  .passage {
+    font-family: var(--font-serif);
+    line-height: 1.75;
+  }
+  .passage[data-size="small"] { font-size: 1rem; }
+  .passage[data-size="normal"] { font-size: 1.125rem; }
+  .passage[data-size="large"] { font-size: 1.35rem; }
+  .mark-highlight { background: #6a5a12; color: #fffbe8; }
+  .mark-underline { text-decoration: underline 2px var(--color-yellow); text-underline-offset: 5px; }
+  .mark-evidence { box-shadow: inset 0 -2px 0 var(--color-good); background: #1d4433; color: #eafff3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html { color-scheme: light; }
+  body { background: #fff; color: #000; }
+  header, nav, .no-print { display: none !important; }
+}
