@@ -1,5 +1,7 @@
 # IELTS Complete Platform
 
+**Live site:** https://ielts-complete-platform.vercel.app
+
 A free practice system for IELTS Academic: Reading, Listening, Writing and Speaking. You practise one question type at a time, see at once why an answer was wrong, and get a study plan that follows your weak points.
 
 It runs fully in the browser. There is no account, no backend and no API key. Your work stays in your browser, and you can export or import it as a file.
@@ -99,7 +101,15 @@ The browser tests use a stand-in voice and a tone as the microphone, so they giv
 3. Keep every setting as it is. Vercel finds Next.js by itself, and no environment variables are needed.
 4. Press **Deploy**.
 
-After that, each push to `main` deploys again. Recording needs HTTPS, which Vercel gives you.
+After that, each push to `main` deploys again.
+
+You can also deploy from the command line, without connecting GitHub. Then you run this again after each change:
+
+```bash
+npx vercel@latest deploy --prod
+```
+
+Recording needs HTTPS, which Vercel gives you.
 
 ## How it is built
 
