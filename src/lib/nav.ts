@@ -9,5 +9,7 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { href: "/", label: "Dashboard" },
   { href: "/reading", label: "Reading", module: "reading" },
+  { href: "/listening", label: "Listening", module: "listening" },
+  { href: "/writing", label: "Writing", module: "writing" },
   { href: "/settings", label: "Settings" },
 ];

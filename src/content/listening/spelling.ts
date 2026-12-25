@@ -1,0 +1,102 @@
+export interface SpellingWord {
+  id: string;
+  word: string;
+  hint: string;
+  group: string;
+}
+
+const GROUPS: Record<string, [word: string, hint: string][]> = {
+  "Days, months and numbers": [
+    ["Tuesday", "The day after Monday"],
+    ["Wednesday", "The day in the middle of the working week"],
+    ["Thursday", "The day before Friday"],
+    ["Saturday", "The first day of the weekend"],
+    ["January", "The first month of the year"],
+    ["February", "The shortest month of the year"],
+    ["August", "The month after July"],
+    ["September", "The month after August"],
+    ["eighth", "Number 8 in a line: seventh, ____, ninth"],
+    ["twelfth", "Number 12 in a line: eleventh, ____"],
+    ["forty", "The number 40 in letters"],
+  ],
+  "Places and buildings": [
+    ["accommodation", "A place to live or stay"],
+    ["library", "You borrow books here"],
+    ["restaurant", "You pay to eat a meal here"],
+    ["theatre", "You watch plays here"],
+    ["laboratory", "Scientists do tests in this room"],
+    ["neighbourhood", "The area around your home"],
+    ["entrance", "The door where you go in"],
+    ["ceiling", "The top of a room, above your head"],
+    ["storey", "One level of a building: a three-____ house"],
+    ["bridge", "You use it to cross a river"],
+  ],
+  Study: [
+    ["questionnaire", "A list of questions for many people to answer"],
+    ["research", "Careful study to find new facts"],
+    ["assignment", "A piece of work a teacher gives you"],
+    ["dictionary", "A book that tells you what words mean"],
+    ["knowledge", "What you know"],
+    ["experiment", "A scientific test"],
+    ["business", "Buying and selling; she studies ____ and money"],
+    ["science", "Biology and physics are parts of this subject"],
+    ["literature", "Novels, plays and poems"],
+    ["certificate", "A paper that shows you passed a course"],
+    ["psychology", "The study of the mind"],
+  ],
+  Work: [
+    ["colleague", "A person you work with"],
+    ["professional", "Having a skilled job; not an amateur"],
+    ["experience", "What you have done before; she has ten years of ____"],
+    ["receptionist", "The person who welcomes you at a front desk"],
+    ["secretary", "A person who writes letters and plans meetings in an office"],
+    ["salary", "Money you are paid each month"],
+    ["committee", "A small group that makes decisions for a bigger group"],
+    ["equipment", "The tools and machines you need for a job"],
+    ["government", "The people who run a country"],
+    ["interview", "A meeting where you answer questions to get a job"],
+    ["volunteer", "A person who works without pay"],
+  ],
+  "Travel and transport": [
+    ["luggage", "The bags you take on a trip"],
+    ["passenger", "A person who travels in a bus, train or plane"],
+    ["journey", "A trip from one place to another"],
+    ["bicycle", "It has two wheels and no engine"],
+    ["vehicle", "A car, bus or truck"],
+    ["foreign", "From another country"],
+    ["souvenir", "A small thing you buy to remember a trip"],
+    ["reservation", "A booking for a table, a seat or a room"],
+    ["insurance", "You pay for this in case something goes wrong"],
+    ["island", "Land with water all around it"],
+    ["guide", "A person who shows visitors around"],
+  ],
+  "Health and food": [
+    ["medicine", "You take this when you are ill"],
+    ["exercise", "Running and swimming are good ____"],
+    ["stomach", "Food goes here after you eat"],
+    ["ambulance", "It takes sick people to hospital fast"],
+    ["appointment", "A fixed time to see a doctor"],
+    ["temperature", "How hot or cold something is"],
+    ["vegetable", "A carrot or a potato, for example"],
+    ["dessert", "The sweet part at the end of a meal"],
+    ["recipe", "It tells you how to cook a dish"],
+    ["breakfast", "The first meal of the day"],
+    ["allergy", "When some food or dust makes your body ill"],
+  ],
+  "Nature and daily life": [
+    ["environment", "The air, land and water around us"],
+    ["weather", "Rain, sun or wind on a day"],
+    ["leisure", "Free time, when you are not working"],
+    ["necessary", "Something you must have or do"],
+    ["separate", "Not together"],
+    ["receipt", "The paper you get after you pay in a shop"],
+    ["address", "The number and street where you live"],
+    ["height", "How tall something is"],
+    ["jewellery", "Rings and necklaces"],
+    ["calendar", "It shows the days and months of the year"],
+  ],
+};
+
+export const SPELLING_WORDS: SpellingWord[] = Object.entries(GROUPS).flatMap(([group, words]) =>
+  words.map(([word, hint]) => ({ id: `sp-${word.toLowerCase()}`, word, hint, group })),
+);
