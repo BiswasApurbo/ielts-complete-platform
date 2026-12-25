@@ -12,5 +12,6 @@ export const NAV: NavItem[] = [
   { href: "/listening", label: "Listening", module: "listening" },
   { href: "/writing", label: "Writing", module: "writing" },
   { href: "/speaking", label: "Speaking", module: "speaking" },
+  { href: "/analytics", label: "Progress" },
   { href: "/settings", label: "Settings" },
 ];
